@@ -13,7 +13,10 @@ from setuptools import setup
 from torch.utils.cpp_extension import CUDAExtension, BuildExtension
 import os
 
-cxx_compiler_flags = []
+cxx_compiler_flags = [
+    "-I/opt/cuda/targets/x86_64-linux/include",
+    "-DGLOG_USE_GLOG_EXPORT"
+]
 
 if os.name == 'nt':
     cxx_compiler_flags.append("/wd4624")
@@ -27,7 +30,7 @@ setup(
             "spatial.cu", 
             "simple_knn.cu",
             "ext.cpp"],
-            extra_compile_args={"nvcc": [], "cxx": cxx_compiler_flags})
+            extra_compile_args={"nvcc": cxx_compiler_flags, "cxx": cxx_compiler_flags})
         ],
     cmdclass={
         'build_ext': BuildExtension
